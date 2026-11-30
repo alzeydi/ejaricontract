@@ -983,6 +983,7 @@ def sitemap_xml():
         ('/guide/landlord-refuses-rent-dubai', None),
         ('/guide/dewa-activation', None),
         ('/guide/dewa-premises-number', guide_pair('dewa-premises-number')),
+        ('/guide/dewa-account-number', None),
         ('/guide/dewa-transfer', None),
         ('/tools/rent-increase-calculator', None),
         ('/ar/guide/rental-dispute', guide_pair('rental-dispute')),
@@ -1026,7 +1027,7 @@ _GUIDE_SLUGS = {'ejari-registration', 'dewa-activation', 'rental-dispute',
                 'tenant-rights-dubai', 'verify-landlord-title-deed',
                 'landlord-cut-utilities-dubai', 'rent-out-property-dubai-without-agent',
                 'ejari-family-visa', 'bounced-rent-cheque-dubai',
-                'landlord-refuses-rent-dubai'}
+                'landlord-refuses-rent-dubai', 'dewa-account-number'}
 
 _TOOL_SLUGS = {'rent-increase-calculator'}
 

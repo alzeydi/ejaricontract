@@ -33,7 +33,7 @@ PAGES = [
     '/guide/tenant-rights-dubai', '/guide/verify-landlord-title-deed',
     '/guide/landlord-cut-utilities-dubai', '/guide/rent-out-property-dubai-without-agent',
     '/guide/ejari-family-visa', '/guide/bounced-rent-cheque-dubai',
-    '/guide/landlord-refuses-rent-dubai',
+    '/guide/landlord-refuses-rent-dubai', '/guide/dewa-account-number',
     '/tools/rent-increase-calculator',
     '/ar/guide/rental-dispute', '/ar/guide/ejari-renewal', '/ar/guide/dewa-premises-number',
     '/ar/guide/shared-housing-dubai', '/ar/guide/landlord-selling-property-tenant-rights',
@@ -664,3 +664,21 @@ def test_bounced_cheque_and_offer_deposit_fact_pins(client):
     assert 'Provisional and Summary Actions Judge' in o and '1 business day' in o
     a = client.get('/ar/guide/bounced-rent-cheque-dubai').get_data(as_text=True)
     assert '2 يناير 2022' in a and '5,000' in a and '15,000' in a and 'المادة 25(1)(أ)' in a
+
+
+def test_dewa_account_number_fact_pins(client):
+    """Facts verified 2026-11-30 on dewa.gov.ae in Chrome (cloud gets 403): Bill Explanation
+    (Account Number box 'can be used for EasyPay'; Contract Account No. records all financial
+    transactions and is quoted in all correspondence; Business Partner unique per customer, used to
+    register for other premises; Collective Account for 10 or more accounts); View Bill takes
+    account or premise number (9 or 10 digits); Move-in: welcome SMS + email with account number,
+    deposit details and payment link on Ejari issuance; Move-out without login: contract account +
+    9-digit premise number; Bill Payment FAQ: old premises history 12 months; 04 601 9999.
+    The account-number length is NOT stated by DEWA in words — never claim it."""
+    d = client.get('/guide/dewa-account-number').get_data(as_text=True)
+    assert 'EasyPay' in d and '10 or more accounts' in d and 'welcome email' in d
+    assert '9-digit premise number' in d and '12 months' in d and '04 601 9999' in d
+    assert 'understand-bill' in d and 'view-bill' in d
+    assert '10-digit account' not in d and '10-digit contract' not in d
+    p = client.get('/guide/dewa-premises-number').get_data(as_text=True)
+    assert '/guide/dewa-account-number' in p
