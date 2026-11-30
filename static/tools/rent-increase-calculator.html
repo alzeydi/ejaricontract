@@ -67,7 +67,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can my landlord increase the rent in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how far your current rent sits below the average market rent in the RERA rental index. Within 10% of market: no increase allowed. 11–20% below: max 5%. 21–30% below: max 10%. 31–40% below: max 15%. More than 40% below: max 20%. These caps are set by Decree No. 43 of 2013."}}, {"@type": "Question", "name": "What notice is required for a rent increase in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "The landlord must give at least 90 days written notice before the contract expiry date (Article 13(2) of Law No. 33 of 2008). An increase announced with less than 90 days notice is not enforceable for that renewal, even if it would otherwise fall within the RERA caps."}}, {"@type": "Question", "name": "Where do I find the average market rent for my property?", "acceptedAnswer": {"@type": "Answer", "text": "Use the official RERA Rental Index calculator in the Dubai REST app or on the Dubai Land Department website (dubailand.gov.ae). Enter your area, property type and size to get the average annual rent used to compute the allowed increase."}}, {"@type": "Question", "name": "Can my landlord increase rent mid-contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rent is fixed for the duration of the tenancy contract. Increases can only take effect at renewal, within the Decree 43/2013 caps and with 90 days prior written notice."}}, {"@type": "Question", "name": "What can I do if the increase is above the legal cap?", "acceptedAnswer": {"@type": "Answer", "text": "Reply in writing citing the RERA index figure and Decree 43/2013, and keep a screenshot of the official calculator result. If the landlord insists, file a case at the Rental Dispute Centre (rdc.gov.ae) — the fee is 3.5% of annual rent, minimum AED 500, and out-of-cap increases are routinely struck down."}}, {"@type": "Question", "name": "Is this calculator official?", "acceptedAnswer": {"@type": "Answer", "text": "No — it applies the public Decree 43/2013 formula to the numbers you enter, so you can sanity-check a proposed increase in seconds. The binding figure always comes from the official RERA Rental Index calculator in Dubai REST, so verify there before signing or filing a dispute."}}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "RERA Calculator Dubai 2026: Rent Increase Check (Free)", "description": "Check the legal rent increase for your Dubai property in seconds: Decree 43/2013 slabs (0–20%), RERA index rules and the 90-day notice — free calculator.", "author": {"@type": "Organization", "name": "Ejari Helper", "url": "__BASE_URL__/about"}, "publisher": {"@type": "Organization", "name": "Ejari Helper", "url": "__BASE_URL__/"}, "mainEntityOfPage": "__BASE_URL__/tools/rent-increase-calculator", "dateModified": "2026-08-01", "isAccessibleForFree": true, "inLanguage": "en"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "RERA Calculator Dubai 2026: Rent Increase Check (Free)", "description": "Check the legal rent increase for your Dubai property in seconds: Decree 43/2013 slabs (0–20%), RERA index rules and the 90-day notice — free calculator.", "author": {"@type": "Organization", "name": "Ejari Helper", "url": "__BASE_URL__/about"}, "publisher": {"@type": "Organization", "name": "Ejari Helper", "url": "__BASE_URL__/"}, "mainEntityOfPage": "__BASE_URL__/tools/rent-increase-calculator", "dateModified": "2026-11-30", "isAccessibleForFree": true, "inLanguage": "en"}
 </script>
 <style>
 :root{--bg:#fbfaf7;--white:#fff;--text:#1a1a1a;--sub:#55554f;--muted:#86867e;--border:#e7e6df;--accent:#16423c;--accent-bright:#2fd18d;--grad:linear-gradient(135deg,#1f8f66,#16423c);--grad-bright:linear-gradient(135deg,#2fd18d,#1f8f66);--accent-bg:#eaf2ec;--accent-mid:#1f8f66;--red:#c0392b;--red-bg:#fdf2f2;--blue:#1a4f8a;--blue-bg:#eef3fa;--gold:#b8860b;--gold-bg:#fdfaf0;--r:10px}
@@ -193,6 +193,13 @@ a:hover{text-decoration:underline}
 .calc-note{font-size:12px;color:var(--sub);line-height:1.6}
 .calc-err{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:10px}
 @media(max-width:540px){.calc-row{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}}
+.embed-box{margin-top:36px;background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:20px 20px 16px}
+.embed-p{font-size:13px;color:var(--sub);line-height:1.65;margin-bottom:12px}
+.embed-code{width:100%;font-family:var(--font-mono);font-size:11.5px;line-height:1.5;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;resize:vertical}
+.embed-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 8px;font-size:13px;font-weight:600}
+.embed-copy{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.embed-copy:hover{opacity:.9}
+.embed-note{font-size:12px;color:var(--muted);line-height:1.55}
 </style>
 <link rel="stylesheet" href="/static/css/base.css">
 </head>
@@ -221,7 +228,7 @@ a:hover{text-decoration:underline}
 
   <div class="guide-badge">Free Tool · Dubai</div>
   <h1 class="guide-title">RERA Rent Increase Calculator<br>— is your increase legal?</h1>
-  <div class="guide-meta">Updated August 2026 · Decree 43/2013 slabs · 90-day notice rule</div>
+  <div class="guide-meta">Updated November 2026 · Decree 43/2013 slabs · 90-day notice rule · <a href="#embed">embed it on your site</a></div>
   <p class="guide-intro"><strong>How much can rent go up in Dubai?</strong> It depends on how far your current rent sits below the average market rent in the <a href="https://dubailand.gov.ae/en/eservices/rental-index/" target="_blank" rel="noopener">RERA rental index</a>: within 10% of market → <strong>no increase</strong>; 11–20% below → max <strong>5%</strong>; 21–30% → <strong>10%</strong>; 31–40% → <strong>15%</strong>; over 40% below market → max <strong>20%</strong> (Decree No. 43 of 2013). Enter your numbers below to check a proposed increase in seconds — then verify against the official index before you sign or dispute.</p>
 
   <div class="calc" id="calculator">
@@ -291,6 +298,19 @@ a:hover{text-decoration:underline}
     <div class="guide-cta-desc" style="color:#dfe9e6">Ask the AI rental lawyer how to respond: cited articles, the exact letter to send, and whether an RDC case is worth it. AED __LAWYER_PRICE__ for 30 minutes vs AED 1,500/hr at a firm — <strong style="color:#fff">first question free</strong>.</div>
     <a href="/legal-chat" class="guide-cta-btn" style="background:#fff;color:#16423c" data-cta="calculator-legal-chat">Ask about my case →</a>
   </div>
+
+  <section class="embed-box" id="embed">
+    <h2 class="faq-title">Add this calculator to your website — free</h2>
+    <p class="embed-p">Real estate agencies, property managers and blogs can embed the calculator on any page: tenants and landlords check a renewal in seconds without leaving your site. It is free, has no ads, needs no sign-up and always applies the current Decree 43/2013 slabs. Paste the code below into any HTML block (WordPress, Webflow, Wix, Squarespace).</p>
+    <textarea class="embed-code" id="embedCode" readonly rows="6" aria-label="Embed code">&lt;iframe src="https://ejarihelper.ae/embed/rent-increase-calculator" title="Dubai rent increase calculator (RERA)" width="100%" height="470" style="border:0;width:100%;max-width:680px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p style="font:13px/1.5 sans-serif;margin:6px 0 0"&gt;Free &lt;a href="https://ejarihelper.ae/tools/rent-increase-calculator"&gt;Dubai rent increase calculator&lt;/a&gt; by Ejari Helper&lt;/p&gt;
+&lt;script&gt;window.addEventListener('message',function(e){if(e.origin==='https://ejarihelper.ae'&amp;&amp;e.data&amp;&amp;e.data.ehHeight){document.querySelectorAll('iframe[src^="https://ejarihelper.ae/embed/"]').forEach(function(f){f.style.height=e.data.ehHeight+'px'})}});&lt;/script&gt;</textarea>
+    <div class="embed-actions">
+      <button type="button" class="embed-copy" id="embedCopy">Copy code</button>
+      <a href="/embed/rent-increase-calculator" target="_blank" rel="noopener">Preview the widget →</a>
+    </div>
+    <p class="embed-note">The last line only resizes the frame when results appear; if your site strips scripts, keep the first two lines and set <code>height="800"</code>. Need another colour or language? Write to hello@ejarihelper.ae.</p>
+  </section>
 
   <section class="faq">
     <h2 class="faq-title">Frequently asked questions</h2>
@@ -430,6 +450,13 @@ function calcIncrease(){
   if (typeof ehEvent === 'function') ehEvent('calculator_used', {tool: 'rent_increase', allowed_pct: pct});
 }
 document.getElementById('calcBtn').addEventListener('click', calcIncrease);
+document.getElementById('embedCopy').addEventListener('click', function(){
+  var ta = document.getElementById('embedCode'), btn = this;
+  var done = function(){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy code'; }, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand('copy'); done(); });
+  else { ta.select(); document.execCommand('copy'); done(); }
+  if (typeof ehEvent === 'function') ehEvent('embed_code_copied', {tool: 'rent_increase'});
+});
 ['curRent','mktRent'].forEach(function(id){
   var el = document.getElementById(id);
   el.addEventListener('keydown', function(e){ if(e.key==='Enter') calcIncrease(); });

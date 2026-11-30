@@ -1038,6 +1038,19 @@ def tool(slug):
         abort(404)
     return render_page('tools', f'{slug}.html')
 
+
+@app.route('/embed/<slug>')
+def tool_embed(slug):
+    """Compact, iframe-able copy of a tool for other sites (backlink programme).
+
+    Must stay frameable (no X-Frame-Options / frame-ancestors) and out of the
+    index: the canonical points at /tools/<slug>, and the header says noindex.
+    """
+    if slug not in _TOOL_SLUGS:
+        abort(404)
+    html, status, headers = render_page('embed', f'{slug}.html')
+    return html, status, dict(headers, **{'X-Robots-Tag': 'noindex, follow'})
+
 # Guides that also exist in Arabic under /ar/guide/<slug>
 _AR_GUIDE_SLUGS = {'rental-dispute', 'ejari-renewal', 'dewa-premises-number',
                    'shared-housing-dubai', 'landlord-selling-property-tenant-rights',

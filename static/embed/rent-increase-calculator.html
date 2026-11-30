@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Dubai Rent Increase Calculator (RERA, Decree 43/2013) — Ejari Helper</title>
+<link rel="canonical" href="__BASE_URL__/tools/rent-increase-calculator">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA4_ID__"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var GA4_ID = '__GA4_ID__';
+  var EH_HOST = '';
+  try { EH_HOST = document.referrer ? new URL(document.referrer).hostname : ''; } catch(e) {}
+  if (/^G-[A-Z0-9]+$/.test(GA4_ID)) {
+    gtag('js', new Date());
+    gtag('config', GA4_ID, {page_title: 'Embed: rent increase calculator', embed_host: EH_HOST});
+  }
+  function ehEvent(name, params){ try { params = params || {}; params.embed_host = EH_HOST; gtag('event', name, params); } catch(e) {} }
+</script>
+<style>
+:root{--bg:#fbfaf7;--white:#fff;--text:#1a1a1a;--sub:#55554f;--muted:#86867e;--border:#e7e6df;--accent:#16423c;--accent-mid:#1f8f66;--accent-bg:#eaf2ec;--gold:#b8860b;--gold-bg:#fdfaf0;--red:#c0392b;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{color:var(--text);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:2px}
+a{color:var(--accent)}
+.w{background:var(--white);border:1.5px solid var(--accent);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,66,60,.08)}
+.hd{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,#16423c,#0f322c);color:#fff}
+.logo{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1f8f66,#16423c);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.hd-t{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.hd-s{font-size:12px;color:#bfd8cf;margin-top:2px}
+.bd{padding:18px 20px 16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:5px}
+label a{font-weight:500;font-size:11.5px}
+input{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:16px;font-family:inherit;outline:none;background:var(--bg);color:var(--text)}
+input:focus{border-color:var(--accent-mid)}
+.btn{width:100%;background:linear-gradient(135deg,#2fd18d,#1f8f66);color:#04140d;border:none;border-radius:10px;padding:12px;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(46,200,140,.3)}
+.btn:hover{opacity:.93}
+.err{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:8px}
+.out{display:none;margin-top:14px;border-top:1.5px dashed var(--border);padding-top:14px}
+.out.show{display:block}
+.vd{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;margin-bottom:10px}
+.vd .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:28px;line-height:1;font-weight:600}
+.vd .t{font-size:13.5px;font-weight:600;line-height:1.45;flex:1}
+.vd.ok{background:var(--accent-bg);color:#14532d;border:1px solid #cfe3d4}
+.vd.warn{background:var(--gold-bg);color:var(--gold);border:1px solid #eadfbc}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.st{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 10px}
+.st .l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.st .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15.5px;font-weight:600;color:var(--accent);margin-top:2px}
+.note{font-size:12px;color:var(--sub);line-height:1.55}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px;border-top:1px solid var(--border);background:var(--bg);font-size:12px;color:var(--muted)}
+.ft a{font-weight:600;text-decoration:none}
+.ft a:hover{text-decoration:underline}
+@media(max-width:480px){.row{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hd{padding:14px 16px}.bd{padding:16px}.ft{padding:10px 16px}}
+</style>
+</head>
+<body>
+<div class="w" id="eh">
+  <div class="hd">
+    <span class="logo" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6 8 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.4 14.3l1.9 2 3.4-3.5" stroke="#5be0a8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div>
+      <div class="hd-t">Dubai Rent Increase Calculator</div>
+      <div class="hd-s">RERA Rental Index · Decree 43/2013 · 90-day notice</div>
+    </div>
+  </div>
+  <div class="bd">
+    <div class="row">
+      <div>
+        <label for="curRent">Current annual rent (AED)</label>
+        <input id="curRent" type="text" inputmode="numeric" placeholder="e.g. 80,000" autocomplete="off">
+      </div>
+      <div>
+        <label for="mktRent">RERA index average (AED) · <a href="https://dubailand.gov.ae/en/eservices/rental-index/" target="_blank" rel="noopener">find it</a></label>
+        <input id="mktRent" type="text" inputmode="numeric" placeholder="e.g. 100,000" autocomplete="off">
+      </div>
+    </div>
+    <button class="btn" id="calcBtn" type="button">Check allowed increase →</button>
+    <div class="err" id="calcErr">Enter both amounts as positive numbers.</div>
+    <div class="out" id="calcOut">
+      <div class="vd" id="calcVerdict"></div>
+      <div class="grid">
+        <div class="st"><div class="l">Rent vs market</div><div class="v" id="stGap">—</div></div>
+        <div class="st"><div class="l">Allowed increase</div><div class="v" id="stPct">—</div></div>
+        <div class="st"><div class="l">Max new rent</div><div class="v" id="stMax">—</div></div>
+      </div>
+      <div class="note">Slabs of Decree 43/2013: within 10% of market 0%, 11–20% below 5%, 21–30% 10%, 31–40% 15%, over 40% 20%. The binding figure is the official <a href="https://dubailand.gov.ae/en/eservices/rental-index/" target="_blank" rel="noopener">RERA Rental Index</a>; any increase needs 90 days’ written notice before expiry. <a href="__BASE_URL__/guide/rent-increase-dubai?utm_source=embed&amp;utm_medium=calculator&amp;utm_campaign=rent_calc" target="_blank" rel="noopener">Full rules →</a></div>
+    </div>
+  </div>
+  <div class="ft">
+    <span>Free tool by <a href="__BASE_URL__/tools/rent-increase-calculator?utm_source=embed&amp;utm_medium=calculator&amp;utm_campaign=rent_calc" target="_blank" rel="noopener" data-cta="embed-brand">Ejari Helper</a></span>
+    <a href="__BASE_URL__/tools/rent-increase-calculator?utm_source=embed&amp;utm_medium=calculator&amp;utm_campaign=rent_calc#embed" target="_blank" rel="noopener" data-cta="embed-get-widget">Add to your website</a>
+  </div>
+</div>
+<script>
+function fmtAED(n){ return 'AED ' + Math.round(n).toLocaleString('en-US'); }
+function postHeight(){
+  try { parent.postMessage({ehHeight: Math.ceil(document.getElementById('eh').getBoundingClientRect().height) + 6}, '*'); } catch(e) {}
+}
+function calcIncrease(){
+  var rent = parseFloat(document.getElementById('curRent').value.replace(/[^0-9.]/g,''));
+  var market = parseFloat(document.getElementById('mktRent').value.replace(/[^0-9.]/g,''));
+  var err = document.getElementById('calcErr');
+  var out = document.getElementById('calcOut');
+  if(!rent || !market || rent <= 0 || market <= 0){
+    err.style.display = 'block'; out.classList.remove('show'); postHeight(); return;
+  }
+  err.style.display = 'none';
+  // Decree 43/2013: slab by how far current rent sits below the RERA index average.
+  var gap = (market - rent) / market;
+  var pct;
+  if (gap <= 0.10) pct = 0;
+  else if (gap <= 0.20) pct = 5;
+  else if (gap <= 0.30) pct = 10;
+  else if (gap <= 0.40) pct = 15;
+  else pct = 20;
+  var maxNew = rent * (1 + pct/100);
+  var v = document.getElementById('calcVerdict');
+  if (pct === 0){
+    v.innerHTML = '<span class="n">0%</span><span class="t">No increase allowed — the rent is within 10% of the market average.</span>';
+    v.className = 'vd ok';
+  } else {
+    v.innerHTML = '<span class="n">' + pct + '%</span><span class="t">Maximum legal increase — new rent capped at ' + fmtAED(maxNew) + '. Valid only with 90 days’ written notice.</span>';
+    v.className = 'vd warn';
+  }
+  document.getElementById('stGap').textContent = (gap > 0 ? (gap*100).toFixed(1) + '% below' : 'At/above market');
+  document.getElementById('stPct').textContent = pct + '%';
+  document.getElementById('stMax').textContent = fmtAED(maxNew);
+  out.classList.add('show');
+  postHeight();
+  ehEvent('calculator_used', {tool: 'rent_increase_embed', allowed_pct: pct});
+}
+document.getElementById('calcBtn').addEventListener('click', calcIncrease);
+['curRent','mktRent'].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener('keydown', function(e){ if(e.key==='Enter') calcIncrease(); });
+  el.addEventListener('input', function(){
+    var digits = el.value.replace(/[^0-9]/g, '');
+    el.value = digits ? Number(digits).toLocaleString('en-US') : '';
+  });
+});
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+  if (a) ehEvent('cta_click', {source_page: '/embed/rent-increase-calculator', cta_target: a.getAttribute('data-cta')});
+}, true);
+window.addEventListener('load', postHeight);
+window.addEventListener('resize', postHeight);
+if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.getElementById('eh'));
+</script>
+</body>
+</html>

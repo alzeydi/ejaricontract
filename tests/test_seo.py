@@ -666,6 +666,28 @@ def test_bounced_cheque_and_offer_deposit_fact_pins(client):
     assert '2 يناير 2022' in a and '5,000' in a and '15,000' in a and 'المادة 25(1)(أ)' in a
 
 
+def test_embed_calculator_is_frameable_noindexed_and_links_back(client):
+    """Backlink programme (2026-11-30): /embed/<tool> is iframed on other sites.
+    It must be frameable, stay out of the index and out of the sitemap, and the
+    copy-paste code on the tool page must carry a plain HTML link (links inside
+    an iframe do not count for the host page)."""
+    r = get(client, '/embed/rent-increase-calculator')
+    assert r.status_code == 200
+    assert 'X-Frame-Options' not in r.headers
+    assert 'frame-ancestors' not in r.headers.get('Content-Security-Policy', '')
+    assert 'noindex' in r.headers.get('X-Robots-Tag', '')
+    body = r.get_data(as_text=True)
+    assert 'noindex' in body and '__BASE_URL__' not in body
+    assert f'{CANONICAL}/tools/rent-increase-calculator' in body
+    assert 'utm_source=embed' in body and 'ehHeight' in body
+    assert get(client, '/embed/does-not-exist').status_code == 404
+    assert '/embed/' not in get(client, '/sitemap.xml').get_data(as_text=True)
+    tool = get(client, '/tools/rent-increase-calculator').get_data(as_text=True)
+    assert 'id="embed"' in tool
+    assert '&lt;a href="https://ejarihelper.ae/tools/rent-increase-calculator"&gt;Dubai rent increase calculator&lt;/a&gt;' in tool
+    assert 'src="https://ejarihelper.ae/embed/rent-increase-calculator"' in tool
+
+
 def test_dewa_account_number_fact_pins(client):
     """Facts verified 2026-11-30 on dewa.gov.ae in Chrome (cloud gets 403): Bill Explanation
     (Account Number box 'can be used for EasyPay'; Contract Account No. records all financial
