@@ -79,3 +79,14 @@ Last full sweep: **2026-10-23**. Rotation: 2026-11-23 (6 clusters).
 | dewa premise number | Bayut FAQ + DEWA guide, kredium, PF, bhomes, dubizzle, emirates247 | Sources disagree 9 vs 10 digits; door-frame/meter location tip common | Our page ranks 4–5; add “on the door frame / meter box” only if verifiable |
 | dubai housing fee | Bayut, PF, E&V, FAM 2025, westgate, Gulf News Q&A; u.ae page says **3%** | Rate conflict (u.ae 3% vs everyone 5%) — needs a DM primary source | Depth candidate; do not change the rate without DM source |
 | (news) Google November 2026 core update | SEJ, SERoundtable: started 10 Nov 2026, up to 2 weeks | — | explains part of the last-week drop; re-measure after rollout |
+
+## Cluster notes (2026-11-30)
+
+| Cluster | Winner pattern | What winners give / miss | Our angle |
+|---|---|---|---|
+| bounced rent cheque dubai | Bayut “Legal Implications of Bounced Cheques…”, westgatedubai (same page in 8 languages), Khaleej Times legal Q&A, dubizzle, The National “Homefront”, E&V, FAM, REC “Dubai Rent Cheques Explained 2026” | Portals mix pre-2022 criminal rules with new ones; almost none name the RDC services (File an Execution – Cheques, Writ of Payment, Substantial Enforcement Dispute) or their fees | N-015 + A-005: CBUAE release + 4 RDC service pages, both sides' steps |
+| ejari check online | Bayut, dubizzle, Gulf News “download Ejari certificate”, bhomes, E&V, PF | Unverified “SMS to 4488” claim in one source; most need contract no. + premise no. | Our page pos ~11; print/download sub-intent (171 + ~400 impr “print ejari …”) is the next depth candidate |
+| حقوق المستأجر في دبي | famproperties AR, legaladviceme, aigentsrealty AR “2026” guide, DLD AR legislation PDF | AR guides cite “10% if 21–30% below average” without source; few cite amended articles | AR tenant-rights still a candidate (long page); this run AR went to bounced cheque instead |
+| security deposit refund dubai | Gulf News (several), The National, dubizzle, Bayut, chambers, DLD news “tenant refunded security deposit…” | Gulf News cites RDC 3.5% with max AED 20,000 for deposit claims — RDC monetary-claim cap is AED 15,000 (our angle, already on page) | Page sits at pos 42–45: needs links + rental-deposit-guarantee intent (110 impr) once an official source exists |
+| ejari renewal documents | PF, E&V, Bayut, dubizzle, arnifi, emirates247, Mondaq, DLD “Register / Renew Tenancy Contract” | Lists disagree (passport, previous Ejari “recommended”) | Our EN page stuck at pos 40 — not a title issue; AR page retitled (C-024) |
+| rent cheques / how many cheques | The National (“no law mandates the number”), Gulf News, PF, dubizzle, Bayut, REC 2026 | Agreed: no legal cap; market 1–4 cheques | Covered inside N-016 / N-013; no separate page (thin) |

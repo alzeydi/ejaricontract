@@ -32,11 +32,13 @@ PAGES = [
     '/guide/landlord-selling-property-tenant-rights', '/guide/ejari-co-occupants',
     '/guide/tenant-rights-dubai', '/guide/verify-landlord-title-deed',
     '/guide/landlord-cut-utilities-dubai', '/guide/rent-out-property-dubai-without-agent',
-    '/guide/ejari-family-visa',
+    '/guide/ejari-family-visa', '/guide/bounced-rent-cheque-dubai',
+    '/guide/landlord-refuses-rent-dubai',
     '/tools/rent-increase-calculator',
     '/ar/guide/rental-dispute', '/ar/guide/ejari-renewal', '/ar/guide/dewa-premises-number',
     '/ar/guide/shared-housing-dubai', '/ar/guide/landlord-selling-property-tenant-rights',
     '/ar/guide/maintenance-landlord-tenant-dubai', '/ar/guide/tenant-not-paying-rent-dubai',
+    '/ar/guide/bounced-rent-cheque-dubai',
 ]
 
 # Pages that exist in both languages: en-path -> ar-path.
@@ -48,6 +50,7 @@ HREFLANG_PAIRS = {
     '/guide/landlord-selling-property-tenant-rights': '/ar/guide/landlord-selling-property-tenant-rights',
     '/guide/maintenance-landlord-tenant-dubai': '/ar/guide/maintenance-landlord-tenant-dubai',
     '/guide/tenant-not-paying-rent-dubai': '/ar/guide/tenant-not-paying-rent-dubai',
+    '/guide/bounced-rent-cheque-dubai': '/ar/guide/bounced-rent-cheque-dubai',
     '/legal-chat': '/ar/legal-chat',
 }
 
@@ -642,3 +645,22 @@ def test_utilities_landlord_diy_and_rdc_addon_fee_pins(client):
     assert 'AED 130 partner fee' in r and 'AED 10 + AED 10' in r and 'AED 25' in r
     a = client.get('/ar/guide/tenant-not-paying-rent-dubai').get_data(as_text=True)
     assert 'المادة 25(1)(أ)' in a and 'المادة 34' in a and '20,000' in a and '15,000' in a and '30 يوماً' in a
+
+
+def test_bounced_cheque_and_offer_deposit_fact_pins(client):
+    """Facts verified 2026-11-30: CBUAE/MoE/MoJ release of 1 Nov 2021 (decriminalisation from
+    2 Jan 2022, mandatory partial payment, returned cheque = writ of execution, chequebook ban up
+    to 5 years); rdc.gov.ae services: File an Execution - Cheques (AED 100 process service, AED 20
+    per eRequest, eRequests after 7 days), Writ of Payment (5 days after notice, 3.5% AED 500-15,000),
+    Substantial Enforcement Dispute (AED 5,000 deposit), Offer and Deposit (AED 50 + 10 + 10);
+    Law 33/2008 amended Art. 25(1)(a) (30 days from service, notary public or registered mail)."""
+    b = client.get('/guide/bounced-rent-cheque-dubai').get_data(as_text=True)
+    assert '2 January 2022' in b and 'partial payment' in b.lower() and 'up to 5 years' in b
+    assert 'AED 100' in b and 'AED 20' in b and '7 days' in b and 'AED 5,000 deposit' in b
+    assert 'five days' in b and 'AED 15,000' in b and '30 days' in b and 'registered mail' in b
+    assert 'Decree-Law No. 50' not in b  # article numbers of the 2022 law not verified
+    o = client.get('/guide/landlord-refuses-rent-dubai').get_data(as_text=True)
+    assert 'AED 50' in o and 'AED 70' in o and 'AED 130' in o and 'replaced with cash' in o
+    assert 'Provisional and Summary Actions Judge' in o and '1 business day' in o
+    a = client.get('/ar/guide/bounced-rent-cheque-dubai').get_data(as_text=True)
+    assert '2 يناير 2022' in a and '5,000' in a and '15,000' in a and 'المادة 25(1)(أ)' in a

@@ -979,6 +979,8 @@ def sitemap_xml():
         ('/guide/landlord-cut-utilities-dubai', None),
         ('/guide/rent-out-property-dubai-without-agent', None),
         ('/guide/ejari-family-visa', None),
+        ('/guide/bounced-rent-cheque-dubai', guide_pair('bounced-rent-cheque-dubai')),
+        ('/guide/landlord-refuses-rent-dubai', None),
         ('/guide/dewa-activation', None),
         ('/guide/dewa-premises-number', guide_pair('dewa-premises-number')),
         ('/guide/dewa-transfer', None),
@@ -990,6 +992,7 @@ def sitemap_xml():
         ('/ar/guide/landlord-selling-property-tenant-rights', guide_pair('landlord-selling-property-tenant-rights')),
         ('/ar/guide/maintenance-landlord-tenant-dubai', guide_pair('maintenance-landlord-tenant-dubai')),
         ('/ar/guide/tenant-not-paying-rent-dubai', guide_pair('tenant-not-paying-rent-dubai')),
+        ('/ar/guide/bounced-rent-cheque-dubai', guide_pair('bounced-rent-cheque-dubai')),
         ('/legal-chat', ('/legal-chat', '/ar/legal-chat')),
         ('/ar/legal-chat', ('/legal-chat', '/ar/legal-chat')),
         ('/how-it-works', None),
@@ -1022,7 +1025,8 @@ _GUIDE_SLUGS = {'ejari-registration', 'dewa-activation', 'rental-dispute',
                 'landlord-selling-property-tenant-rights', 'ejari-co-occupants',
                 'tenant-rights-dubai', 'verify-landlord-title-deed',
                 'landlord-cut-utilities-dubai', 'rent-out-property-dubai-without-agent',
-                'ejari-family-visa'}
+                'ejari-family-visa', 'bounced-rent-cheque-dubai',
+                'landlord-refuses-rent-dubai'}
 
 _TOOL_SLUGS = {'rent-increase-calculator'}
 
@@ -1036,7 +1040,8 @@ def tool(slug):
 # Guides that also exist in Arabic under /ar/guide/<slug>
 _AR_GUIDE_SLUGS = {'rental-dispute', 'ejari-renewal', 'dewa-premises-number',
                    'shared-housing-dubai', 'landlord-selling-property-tenant-rights',
-                   'maintenance-landlord-tenant-dubai', 'tenant-not-paying-rent-dubai'}
+                   'maintenance-landlord-tenant-dubai', 'tenant-not-paying-rent-dubai',
+                   'bounced-rent-cheque-dubai'}
 
 @app.route('/guide/<slug>')
 def guide(slug):
